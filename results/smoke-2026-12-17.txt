@@ -1,0 +1,37 @@
+# pnpm smoke 5 — deepseek-flash, thinking disabled, 2026-12-17 (UTC 08:38)
+# server-side cost log lines (chat_cost) followed by the client-side table
+{"event":"chat_cost","userId":"smoke1","model":"deepseek.chat:deepseek-flash","steps":2,"inputTokens":1550,"outputTokens":114,"costUsd":0.00026311199999999997,"latencyMs":2484}
+{"event":"chat_cost","userId":"smoke1","model":"deepseek.chat:deepseek-flash","steps":1,"inputTokens":934,"outputTokens":44,"costUsd":0.000107208,"latencyMs":711}
+{"event":"chat_cost","userId":"smoke1","model":"deepseek.chat:deepseek-flash","steps":1,"inputTokens":1033,"outputTokens":37,"costUsd":0.000090876,"latencyMs":1112}
+{"event":"chat_cost","userId":"smoke2","model":"deepseek.chat:deepseek-flash","steps":2,"inputTokens":1550,"outputTokens":97,"costUsd":0.000242712,"latencyMs":2104}
+{"event":"chat_cost","userId":"smoke2","model":"deepseek.chat:deepseek-flash","steps":1,"inputTokens":917,"outputTokens":44,"costUsd":0.00010210799999999999,"latencyMs":936}
+{"event":"chat_cost","userId":"smoke2","model":"deepseek.chat:deepseek-flash","steps":1,"inputTokens":1014,"outputTokens":24,"costUsd":0.000107208,"latencyMs":807}
+{"event":"chat_cost","userId":"smoke3","model":"deepseek.chat:deepseek-flash","steps":2,"inputTokens":1550,"outputTokens":84,"costUsd":0.000227112,"latencyMs":1446}
+{"event":"chat_cost","userId":"smoke3","model":"deepseek.chat:deepseek-flash","steps":1,"inputTokens":904,"outputTokens":44,"costUsd":0.00009820799999999999,"latencyMs":812}
+{"event":"chat_cost","userId":"smoke3","model":"deepseek.chat:deepseek-flash","steps":1,"inputTokens":1004,"outputTokens":26,"costUsd":0.000106608,"latencyMs":721}
+{"event":"chat_cost","userId":"smoke4","model":"deepseek.chat:deepseek-flash","steps":2,"inputTokens":1550,"outputTokens":78,"costUsd":0.00021991199999999998,"latencyMs":2152}
+{"event":"chat_cost","userId":"smoke4","model":"deepseek.chat:deepseek-flash","steps":1,"inputTokens":898,"outputTokens":44,"costUsd":0.00013403999999999998,"latencyMs":1034}
+{"event":"chat_cost","userId":"smoke4","model":"deepseek.chat:deepseek-flash","steps":1,"inputTokens":996,"outputTokens":23,"costUsd":0.000100608,"latencyMs":728}
+{"event":"chat_cost","userId":"smoke5","model":"deepseek.chat:deepseek-flash","steps":2,"inputTokens":1550,"outputTokens":102,"costUsd":0.000248712,"latencyMs":2394}
+{"event":"chat_cost","userId":"smoke5","model":"deepseek.chat:deepseek-flash","steps":1,"inputTokens":922,"outputTokens":44,"costUsd":0.00010360799999999999,"latencyMs":885}
+{"event":"chat_cost","userId":"smoke5","model":"deepseek.chat:deepseek-flash","steps":1,"inputTokens":1019,"outputTokens":24,"costUsd":0.000108708,"latencyMs":744}
+┌─────────┬─────┬────────────────────────────┬───────────┬────────────────────────┬────────────┬─────────────────────────────────┬──────┐
+│ (index) │ run │ step                       │ latencyMs │ costUsd                │ tokens     │ tools                           │ ok   │
+├─────────┼─────┼────────────────────────────┼───────────┼────────────────────────┼────────────┼─────────────────────────────────┼──────┤
+│ 0       │ 1   │ 'read (auto tool)'         │ 2499      │ 0.00026311199999999997 │ '1550+114' │ 'listTasks:output-available'    │ true │
+│ 1       │ 1   │ 'write → approval request' │ 713       │ 0.000107208            │ '934+44'   │ 'createTask:approval-requested' │ true │
+│ 2       │ 1   │ 'approve → execute'        │ 1115      │ 0.000090876            │ '1033+37'  │ 'createTask:output-available'   │ true │
+│ 3       │ 2   │ 'read (auto tool)'         │ 2105      │ 0.000242712            │ '1550+97'  │ 'listTasks:output-available'    │ true │
+│ 4       │ 2   │ 'write → approval request' │ 937       │ 0.00010210799999999999 │ '917+44'   │ 'createTask:approval-requested' │ true │
+│ 5       │ 2   │ 'approve → execute'        │ 809       │ 0.000107208            │ '1014+24'  │ 'createTask:output-available'   │ true │
+│ 6       │ 3   │ 'read (auto tool)'         │ 1447      │ 0.000227112            │ '1550+84'  │ 'listTasks:output-available'    │ true │
+│ 7       │ 3   │ 'write → approval request' │ 813       │ 0.00009820799999999999 │ '904+44'   │ 'createTask:approval-requested' │ true │
+│ 8       │ 3   │ 'approve → execute'        │ 722       │ 0.000106608            │ '1004+26'  │ 'createTask:output-available'   │ true │
+│ 9       │ 4   │ 'read (auto tool)'         │ 2153      │ 0.00021991199999999998 │ '1550+78'  │ 'listTasks:output-available'    │ true │
+│ 10      │ 4   │ 'write → approval request' │ 1034      │ 0.00013403999999999998 │ '898+44'   │ 'createTask:approval-requested' │ true │
+│ 11      │ 4   │ 'approve → execute'        │ 729       │ 0.000100608            │ '996+23'   │ 'createTask:output-available'   │ true │
+│ 12      │ 5   │ 'read (auto tool)'         │ 2395      │ 0.000248712            │ '1550+102' │ 'listTasks:output-available'    │ true │
+│ 13      │ 5   │ 'write → approval request' │ 886       │ 0.00010360799999999999 │ '922+44'   │ 'createTask:approval-requested' │ true │
+│ 14      │ 5   │ 'approve → execute'        │ 745       │ 0.000108708            │ '1019+24'  │ 'createTask:output-available'   │ true │
+└─────────┴─────┴────────────────────────────┴───────────┴────────────────────────┴────────────┴─────────────────────────────────┴──────┘
+all checks passed: true; total cost $0.002261 for 15 requests
